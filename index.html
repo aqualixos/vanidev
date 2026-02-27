@@ -1,108 +1,316 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="script.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vani.os</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
 <body>
-    <div class="lines"></div>
-    <div class="header"></div>
 
-    <div class="main-wrapper">
-        <div class="centered-container">
+    <!-- ░░ BOOT ░░ -->
+    <div class="boot" id="boot">
+        <div class="boot-logo"><em>v</em>ani.os</div>
+        <div class="boot-track">
+            <div class="boot-fill"></div>
+        </div>
+        <span class="boot-hint">loading personal space...</span>
+    </div>
 
-            <div class="sidebar">
-                <div class="updates-box">
-                    <div class="updates-title">Recent Updates</div>
-                    <ul class="updates-list">
-                        <li>
-                            Site launched!
-                            <div class="update-date">2026.01.19</div>
-                        </li>
-                    </ul>
-                </div>
+    <!-- ░░ DESKTOP ░░ -->
+    <div class="os" id="os">
+        <canvas id="bg-canvas"></canvas>
+
+        <!-- MENUBAR -->
+        <div class="menubar">
+            <div class="menubar-left">
+                <button class="mb-logo">⬡ vani.os</button>
+                <nav class="mb-nav">
+                    <button class="mb-item" data-app="about">About</button>
+                    <button class="mb-item" data-app="work">Work</button>
+                    <button class="mb-item" data-app="oc">OCs</button>
+                    <button class="mb-item" data-app="skills">Skills</button>
+                    <button class="mb-item" data-app="contact">Contact</button>
+                </nav>
             </div>
+            <div class="menubar-right">
+                <button class="mb-theme" id="theme-toggle" title="Toggle theme">◑</button>
+                <span class="mb-clock" id="clock">--:--</span>
+                <span class="mb-sep">·</span>
+                <span class="mb-date" id="mb-date">--- --</span>
+            </div>
+        </div>
 
-            <div class="content-wrapper">
-                <div class="left-side">
-                    <div class="logo-container">
-                        <img src="" alt="logo" class="">
-                    </div>
-                    <ul class="warning-list">
-                        <p style="font-family: Cageroll; font-size: 20px; padding-bottom: 10px;">
-                            <i class="fa-solid fa-triangle-exclamation"></i> READ BEFORE YOU PROCEED!
-                        </p>
-                        <li>Coded on a 2560 x 1440 display monitor, may display incorrectly on devices with a smaller
-                            resolution.</li>
-                        <li>Best viewed with a computer, <strong>NOT</strong> mobile-friendly.If you are a mobile user,
-                            please
-                            proceed to <strong>MOBILE</strong>!</li>
-                        <li>This website is always a Work in Progress. Additionally, it uses Javascript, GIFs and LOTS
-                            of
-                            IFrames.</li>
-                        <li>Site has <strong>auto-playing music</strong> once you enter.</li>
-                        <li>Site may contain mature content not suitable for all-ages. Will have warnings before you
-                            proceed!
-                        </li>
-                        <br>
-                        If you're okay with these, please proceed to <strong>USER</strong> or <strong>MOBILE</strong>!
-                    </ul>
-                    <div class="sites">
-                        <img src="buttons/computer.gif" alt="Computer">
-                        <img src="buttons/made_with_windows.gif" alt="Made with Windows">
-                    </div>
+        <!-- DESKTOP ICONS -->
+        <div class="desktop-icons">
+            <div class="dicon" data-app="about">
+                <div class="dicon-face">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="11" r="5" stroke="currentColor" stroke-width="1.5" />
+                        <path d="M6 27c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
                 </div>
-
-                <div class="vertical-line"></div>
-
-                <div class="menu-container">
-                    <div class="menu-item">
-                        <div class="character-icon">
-                            <img src="" alt="VANI">
-                        </div>
-                        <div class="menu-text">VANI</div>
-                    </div>
-                    <a href="./desktop/index.html">
-                        <div class="menu-item">
-                            <div class="character-icon">
-                                <img src="./assets/icons/user.png" alt="YOU">
-                            </div>
-                            <div class="menu-text">USER</div>
-                            <div class="enter-text">enter <i class="fa-solid fa-arrow-right-long"></i></div>
-                        </div>
-                    </a>
-                    <a href="./mobile/index.html">
-                        <div class="menu-item">
-                            <div class="character-icon">
-                                <img src="./assets/icons/user.png" alt="YOU">
-                            </div>
-                            <div class="menu-text">MOBILE</div>
-                            <div class="enter-text">enter <i class="fa-solid fa-arrow-right-long"></i></div>
-                        </div>
-                    </a>
+                <span>about.me</span>
+            </div>
+            <div class="dicon" data-app="work">
+                <div class="dicon-face">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <rect x="4" y="10" width="24" height="18" rx="2" stroke="currentColor" stroke-width="1.5" />
+                        <path d="M10 10V8a2 2 0 012-2h8a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.5" />
+                        <line x1="4" y1="17" x2="28" y2="17" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
                 </div>
+                <span>work/</span>
+            </div>
+            <div class="dicon" data-app="skills">
+                <div class="dicon-face">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <polyline points="6,22 12,10 18,16 24,6" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="24" cy="6" r="2" fill="currentColor" />
+                    </svg>
+                </div>
+                <span>skills.sh</span>
+            </div>
+            <div class="dicon" data-app="contact">
+                <div class="dicon-face">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <rect x="4" y="8" width="24" height="16" rx="2" stroke="currentColor" stroke-width="1.5" />
+                        <polyline points="4,8 16,18 28,8" stroke="currentColor" stroke-width="1.5"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <span>contact</span>
+            </div>
+            <div class="dicon" data-app="player">
+                <div class="dicon-face">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="1.5" />
+                        <circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="1.5" />
+                        <line x1="16" y1="5" x2="16" y2="9" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+                <span>now playing</span>
+            </div>
+            <div class="dicon" data-app="notes">
+                <div class="dicon-face">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <rect x="6" y="4" width="20" height="24" rx="2" stroke="currentColor" stroke-width="1.5" />
+                        <line x1="10" y1="11" x2="22" y2="11" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        <line x1="10" y1="16" x2="22" y2="16" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        <line x1="10" y1="21" x2="16" y2="21" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+                <span>notes.txt</span>
+            </div>
+        </div>
+
+        <!-- WINDOW MANAGER -->
+        <div id="wm"></div>
+
+        <!-- DOCK -->
+        <div class="dock">
+            <div class="dock-inner">
+                <button class="dock-btn" data-app="about" title="About Me">
+                    <i class="fa-solid fa-user"></i>
+                </button>
+                <button class="dock-btn" data-app="work" title="Work">
+                    <i class="fa-solid fa-folder"></i>
+                </button>
+                <button class="dock-btn" data-app="ocs" title="Ocs">
+                    <i class="fa-solid fa-masks-theater"></i>
+                </button>
+                <button class="dock-btn" data-app="skills" title="Skills">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </button>
+                <button class="dock-btn" data-app="contact" title="Contact">
+                    <i class="fa-solid fa-envelope"></i>
+                </button>
+                <div class="dock-sep"></div>
+                <button class="dock-btn" data-app="player" title="Now Playing">
+                    <i class="fa-solid fa-record-vinyl"></i>
+                </button>
+                <button class="dock-btn" data-app="notes" title="Notes">
+                    <i class="fa-solid fa-note-sticky"></i>
+                </button>
             </div>
         </div>
     </div>
 
-    <div class="footer">
-        <a href="">
-            <div class="power-button">
-                <i class="fas fa-power-off"></i>
-                Turn off computer
+    <!-- APPS -->
+    <template id="tpl-about">
+        
+        <!-- ABOUT ME -->
+        <div class="app-about">
+            <div class="ab-hero">
+                <div class="ab-avatar">
+                    <div class="ab-av-ring"></div>
+                    <div class="ab-av-face">YN</div>
+                </div>
+                <div class="ab-intro">
+                    <p class="ab-greeting">Hello, I'm</p>
+                    <h1 class="ab-name">Vani</h1>
+                    <p class="ab-title">Creative Developer &amp; Designer</p>
+                    <div class="ab-status"><span class="ab-dot"></span>Available for opportunities</div>
+                </div>
             </div>
-        </a>
-        <div class="footer-text">
-            <a href="">♡ 2026 by VANI.</a>
+            <div class="ab-divider"></div>
+            <div class="ab-body">
+                <p class="ab-bio">I build things for the internet with a focus on craft, motion, and meaningful interactions. Currently based in <strong>Your City</strong> — open to remote work worldwide.</p>
+                <p class="ab-bio">Placeholder text goes here. Talk about your background, what drives you, your philosophy. Keep it human and direct.</p>
+                <div class="ab-chips">
+                    <span class="chip">UI Design</span>
+                    <span class="chip">Front-end Dev</span>
+                    <span class="chip">Motion</span>
+                    <span class="chip">Creative Code</span>
+                    <span class="chip">Figma</span>
+                    <span class="chip">React</span>
+                </div>
+            </div>
         </div>
-    </div>
+    </template>
+
+    <!-- WORK -->
+    <template id="tpl-work">
+        <div class="app-work">
+            <div class="wk-header">
+                <h2 class="wk-title">Selected Work</h2>
+                <span class="wk-count">3 projects</span>
+            </div>
+            <div class="wk-list">
+                <div class="wk-item">
+                    <div class="wk-thumb" style="--hue:340"><span>01</span></div>
+                    <div class="wk-info">
+                        <h3>Project Alpha</h3>
+                        <p>Describe what this project is and what problem it solves. Keep it sharp and focused.</p>
+                        <div class="wk-tags"><span>Design</span><span>React</span><span>Motion</span></div>
+                    </div>
+                    <button class="wk-arrow">↗</button>
+                </div>
+                <div class="wk-item">
+                    <div class="wk-thumb" style="--hue:200"><span>02</span></div>
+                    <div class="wk-info">
+                        <h3>Project Beta</h3>
+                        <p>Another project description. Technologies used, creative process, outcome delivered.</p>
+                        <div class="wk-tags"><span>Branding</span><span>CSS</span><span>GSAP</span></div>
+                    </div>
+                    <button class="wk-arrow">↗</button>
+                </div>
+                <div class="wk-item">
+                    <div class="wk-thumb" style="--hue:50"><span>03</span></div>
+                    <div class="wk-info">
+                        <h3>Project Gamma</h3>
+                        <p>What makes this unique? Describe the creative process, constraints, and the result.</p>
+                        <div class="wk-tags"><span>3D</span><span>WebGL</span><span>GLSL</span></div>
+                    </div>
+                    <button class="wk-arrow">↗</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-skills">
+        <div class="app-skills">
+            <div class="sk-terminal">
+                <div class="sk-term-bar">
+                    <span class="tcircle tcircle--r"></span>
+                    <span class="tcircle tcircle--y"></span>
+                    <span class="tcircle tcircle--g"></span>
+                    <span class="sk-term-title">skills — zsh</span>
+                </div>
+                <div class="sk-term-body" id="sk-output"></div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-contact">
+        <div class="app-contact">
+            <div class="ct-left">
+                <h2 class="ct-heading">Let's build<br><em>something.</em></h2>
+                <p class="ct-sub">Have a project? Want to collaborate? Just want to say hi — my inbox is always open.
+                </p>
+                <div class="ct-socials">
+                    <a href="#" class="ct-social"><span class="ct-sl">GitHub</span><span class="ct-sh">@yourhandle
+                            ↗</span></a>
+                    <a href="#" class="ct-social"><span class="ct-sl">X / Twitter</span><span class="ct-sh">@yourhandle
+                            ↗</span></a>
+                    <a href="#" class="ct-social"><span class="ct-sl">LinkedIn</span><span class="ct-sh">in/yourname
+                            ↗</span></a>
+                    <a href="#" class="ct-social"><span class="ct-sl">Email</span><span class="ct-sh">hello@you.com
+                            ↗</span></a>
+                </div>
+            </div>
+            <div class="ct-right">
+                <div class="ct-field"><label>Name</label><input type="text" placeholder="Your name" /></div>
+                <div class="ct-field"><label>Email</label><input type="email" placeholder="hello@email.com" /></div>
+                <div class="ct-field"><label>Message</label><textarea placeholder="What's on your mind?"></textarea>
+                </div>
+                <button class="ct-send" id="ct-send-btn">Send message <span>↗</span></button>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-player">
+        <div class="app-player">
+            <div class="pl-disc-wrap">
+                <div class="pl-disc" id="pl-disc">
+                    <div class="pl-disc-groove"></div>
+                    <div class="pl-disc-center"></div>
+                </div>
+            </div>
+            <div class="pl-info">
+                <p class="pl-song">Song Title</p>
+                <p class="pl-artist">Artist Name · Album</p>
+                <div class="pl-bar-wrap">
+                    <div class="pl-bar" id="pl-bar">
+                        <div class="pl-fill" id="pl-fill"></div>
+                        <div class="pl-knob" id="pl-knob"></div>
+                    </div>
+                    <div class="pl-times"><span id="pl-cur">0:00</span><span id="pl-tot">3:47</span></div>
+                </div>
+                <div class="pl-controls">
+                    <button class="pl-btn" id="pl-prev">⏮</button>
+                    <button class="pl-btn pl-play" id="pl-play">▶</button>
+                    <button class="pl-btn" id="pl-next">⏭</button>
+                </div>
+                <p class="pl-label">✦ Currently listening to</p>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-notes">
+        <div class="app-notes">
+            <div class="nt-sidebar">
+                <div class="nt-sidebar-hd">Notes</div>
+                <div class="nt-list">
+                    <div class="nt-item nt-item--active" data-note="0"><span class="nt-it">Welcome</span><span
+                            class="nt-id">Today</span></div>
+                    <div class="nt-item" data-note="1"><span class="nt-it">Ideas</span><span
+                            class="nt-id">Yesterday</span></div>
+                    <div class="nt-item" data-note="2"><span class="nt-it">Reading list</span><span
+                            class="nt-id">Mon</span></div>
+                </div>
+            </div>
+            <div class="nt-editor">
+                <div class="nt-editor-title" contenteditable="true" spellcheck="false">Welcome</div>
+                <div class="nt-editor-body" contenteditable="true" spellcheck="false">This is your personal notes app.
+                    Click to edit — jot down ideas, keep a reading list, draft copy.
+
+                    Start writing...</div>
+            </div>
+        </div>
+    </template>
+
+    <script src="main.js"></script>
 </body>
 
 </html>
